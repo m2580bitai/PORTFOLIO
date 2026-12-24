@@ -1,6 +1,7 @@
 /* ============================================================
    NAVBAR — scroll state + mobile toggle
 ============================================================ */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const navbar = document.getElementById('navbar');
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.querySelector('.nav-links');
@@ -16,6 +17,7 @@ window.addEventListener('scroll', () => {
 
 navToggle.addEventListener('click', () => {
   navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(navLinks.classList.contains('open')));
   const spans = navToggle.querySelectorAll('span');
   if (navLinks.classList.contains('open')) {
     spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
@@ -32,6 +34,7 @@ navToggle.addEventListener('click', () => {
 navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
     const spans = navToggle.querySelectorAll('span');
     spans[0].style.transform = '';
     spans[1].style.opacity = '';
@@ -113,34 +116,16 @@ document.querySelectorAll('.projects-grid, .skills-grid, .achievements-grid, .ti
 });
 
 /* ============================================================
-   CONTACT FORM
+   LENDING CRM SCREEN SWITCHER
 ============================================================ */
-const form = document.getElementById('contactForm');
-const formNote = document.getElementById('formNote');
-
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-
-  if (!name || !email || !message) {
-    formNote.style.color = '#ff6b6b';
-    formNote.textContent = 'Please fill in all required fields.';
-    return;
-  }
-
-  // Build mailto link
-  const subject = document.getElementById('subject').value.trim() || 'Portfolio Enquiry';
-  const body = `Hi Manish,\n\n${message}\n\nFrom: ${name}\nEmail: ${email}`;
-  const mailtoUrl = `mailto:manish70422@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-  window.location.href = mailtoUrl;
-
-  formNote.style.color = '#00d4aa';
-  formNote.textContent = '✓ Opening your email client...';
-  form.reset();
-  setTimeout(() => { formNote.textContent = ''; }, 4000);
+const crmShot = document.getElementById('crmShot');
+const crmTabs = document.querySelectorAll('.gallery-tabs button');
+crmTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    crmTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+    crmShot.src = tab.dataset.src;
+    crmShot.alt = tab.dataset.alt;
+  });
 });
 
 /* ============================================================
@@ -153,7 +138,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       e.preventDefault();
       const offset = 72;
       const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
   });
 });
@@ -191,13 +176,13 @@ function animateGlow() {
   glow.style.top = glowY + 'px';
   requestAnimationFrame(animateGlow);
 }
-animateGlow();
+if (!reduceMotion) animateGlow();
 
 /* ============================================================
    TYPED TEXT in hero (subtle)
 ============================================================ */
 const tagEl = document.querySelector('.hero-tag');
-if (tagEl) {
+if (tagEl && !reduceMotion) {
   const texts = ['Product Manager · 5+ Years', 'Fintech Specialist', 'Data-Driven PM', 'Builder at Heart'];
   let idx = 0;
   let charIdx = 0;
@@ -212,7 +197,7 @@ if (tagEl) {
       return;
     }
     if (!deleting && charIdx <= current.length) {
-      tagEl.textContent = current.slice(0, charIdx);
+      tagEl.textContent = current.slice(0, charIdx) || '\u00a0';
       charIdx++;
       if (charIdx > current.length) {
         waiting = true;
@@ -220,7 +205,7 @@ if (tagEl) {
       }
       setTimeout(typeLoop, 80);
     } else if (deleting && charIdx >= 0) {
-      tagEl.textContent = current.slice(0, charIdx);
+      tagEl.textContent = current.slice(0, charIdx) || '\u00a0';
       charIdx--;
       if (charIdx < 0) {
         deleting = false;

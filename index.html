@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manish Kumar Chaurasia — Product Manager</title>
+  <meta name="description" content="Manish Kumar Chaurasia is a product manager in fintech lending and payments. See his work, live products, PM interview academy and AI learning guide." />
+  <meta property="og:title" content="Manish Kumar Chaurasia — Product Manager" />
+  <meta property="og:description" content="Fintech lending, payments and AI products. Live projects and learning guides." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://m2580bitai.github.io/PORTFOLIO/" />
+  <meta name="theme-color" content="#f8f7ff" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,15 +23,16 @@
   <nav id="navbar">
     <div class="nav-inner">
       <a href="#hero" class="nav-logo">Manish Chaurasia</a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#learn">Learn</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -67,7 +76,7 @@
         </div>
         <div class="stat-divider"></div>
         <div class="stat">
-          <span class="stat-num">3<span class="stat-unit">+</span></span>
+          <span class="stat-num">6</span>
           <span class="stat-label">Live Projects</span>
         </div>
       </div>
@@ -144,7 +153,6 @@
               <span class="pulse-dot"></span> Open to opportunities
             </div>
           </div>
-        </div>
       </div>
     </div>
   </section>
@@ -266,23 +274,51 @@
     <div class="container">
       <div class="section-label">Portfolio</div>
       <h2 class="section-title">Projects &amp; <span class="gradient-text">Case Studies</span></h2>
-      <p class="section-sub">From live products to PM case studies — work that demonstrates how I think and ship.</p>
+      <p class="section-sub">Live products you can open and use, followed by product case studies.</p>
+
+      <article class="featured reveal">
+        <div class="featured-body">
+          <div class="project-meta">
+            <span class="project-tag">New</span>
+            <span class="project-tag tag-case">Fintech</span>
+            <span class="project-tag tag-case">CRM</span>
+          </div>
+          <h3>Lending CRM</h3>
+          <p>One place for a lending team to follow a borrower from first call to final EMI. It covers leads, underwriting stages, disbursal, repayment schedules and overdue follow-ups.</p>
+          <ul class="featured-points">
+            <li><strong>Pipeline:</strong> move leads from new to disbursed, with every stage change logged.</li>
+            <li><strong>EMI schedules:</strong> generated from amount, rate and tenure, then marked paid.</li>
+            <li><strong>Collections:</strong> overdue, upcoming and paid instalments, with follow-up tasks.</li>
+            <li><strong>Private by design:</strong> data stays in the browser, with JSON export and import.</li>
+          </ul>
+          <div class="featured-links">
+            <a href="https://m2580bitai.github.io/lendingcrm/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Lending CRM <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <a href="https://github.com/m2580bitai/lendingcrm" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Source code</a>
+          </div>
+          <p class="featured-note">Choose “load sample data” on first open to explore. Screens show sample data.</p>
+        </div>
+        <div class="gallery">
+          <img id="crmShot" src="assets/crm-dashboard.webp" width="960" height="600" alt="Lending CRM dashboard with pipeline value, disbursals and overdue EMIs" />
+          <div class="gallery-tabs" role="group" aria-label="Lending CRM screens">
+            <button type="button" aria-pressed="true" data-src="assets/crm-dashboard.webp" data-alt="Lending CRM dashboard with pipeline value, disbursals and overdue EMIs">Dashboard</button>
+            <button type="button" aria-pressed="false" data-src="assets/crm-pipeline.webp" data-alt="Lending CRM pipeline board with leads grouped by stage">Pipeline</button>
+            <button type="button" aria-pressed="false" data-src="assets/crm-collections.webp" data-alt="Lending CRM collections view with an overdue instalment">Collections</button>
+          </div>
+        </div>
+      </article>
 
       <div class="projects-grid">
 
         <!-- Beeja Finance -->
         <div class="project-card reveal" data-category="live">
-          <div class="project-visual pv-beeja">
-            <div class="project-icon">💰</div>
-            <div class="project-visual-label">Fintech · Live Product</div>
-          </div>
+          <div class="project-visual project-shot"><img src="assets/beeja.webp" width="960" height="600" loading="lazy" alt="Beeja home screen" /></div>
           <div class="project-body">
             <div class="project-meta">
               <span class="project-tag">Live Product</span>
               <span class="project-tag">Fintech</span>
             </div>
             <h3>Beeja Finance</h3>
-            <p>A fintech platform built to simplify financial access. Covers lending, credit products, and user-centric loan journeys for underserved segments.</p>
+            <p>Micro-loans from ₹1,000 to ₹1,00,000 for people without a credit bureau file. Underwrites on cash flow, bill discipline and work history, from OTP to repayment schedule.</p>
             <div class="project-footer">
               <a href="https://m2580bitai.github.io/beeja" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
                 View Live
@@ -294,17 +330,14 @@
 
         <!-- Finance Academy -->
         <div class="project-card reveal" data-category="live">
-          <div class="project-visual pv-meridian">
-            <div class="project-icon">📈</div>
-            <div class="project-visual-label">EdTech · Live Product</div>
-          </div>
+          <div class="project-visual project-shot"><img src="assets/fintech-academy.webp" width="960" height="600" loading="lazy" alt="Meridian fintech academy home screen" /></div>
           <div class="project-body">
             <div class="project-meta">
               <span class="project-tag">Live Product</span>
               <span class="project-tag">EdTech</span>
             </div>
-            <h3>Finance Academy</h3>
-            <p>An educational platform focused on financial literacy and investment knowledge — helping users learn personal finance through structured content and interactive tools.</p>
+            <h3>Meridian — Fintech Academy</h3>
+            <p>A handbook for product people on payments, lending, supply chain finance, cards and KYC, with step-through flow diagrams for India, the UK and global rails.</p>
             <div class="project-footer">
               <a href="https://m2580bitai.github.io/fintech-academy" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
                 View Live
@@ -316,17 +349,14 @@
 
         <!-- Katha Studio -->
         <div class="project-card reveal" data-category="live">
-          <div class="project-visual pv-katha">
-            <div class="project-icon">🎨</div>
-            <div class="project-visual-label">Creative · Live Product</div>
-          </div>
+          <div class="project-visual project-shot"><img src="assets/katha-studio.webp" width="960" height="600" loading="lazy" alt="Katha Studio home screen" /></div>
           <div class="project-body">
             <div class="project-meta">
               <span class="project-tag">Live Product</span>
               <span class="project-tag">Creative Tech</span>
             </div>
             <h3>Katha Studio</h3>
-            <p>A creative studio platform bringing together storytelling, design, and digital content — built to serve creators and brands with a modern digital experience.</p>
+            <p>Ten original animated comics set across India, from Kerala rain to Ladakh sun. Read them on screen, watch a trailer or download the PDF.</p>
             <div class="project-footer">
               <a href="https://m2580bitai.github.io/katha-studio" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
                 View Live
@@ -368,8 +398,6 @@
                 <span class="ch-label">Gamified Rewards</span>
               </div>
             </div>
-            <div class="project-footer">
-            </div>
           </div>
         </div>
 
@@ -405,11 +433,32 @@
                 <span class="ch-label">Northstar + L1/L2 Metrics</span>
               </div>
             </div>
-            <div class="project-footer">
-            </div>
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <div class="container">
+      <div class="section-label">Learning Projects</div>
+      <h2 class="section-title">Learn &amp; <span class="gradient-text">Practise</span></h2>
+      <p class="section-sub">Two free guides for product people. No sign-up; your progress stays in your browser.</p>
+      <div class="learn-grid">
+        <a class="learn-card reveal" href="pm-interview/">
+          <span class="learn-stat">500<small>questions answered</small></span>
+          <h3>PM Interview Academy</h3>
+          <p>An answer outline for every question across product design, metrics, problem solving, estimation and behavioural rounds. Includes frameworks, full spoken answers and a timed practice mode.</p>
+          <span class="learn-go">Start practising →</span>
+        </a>
+        <a class="learn-card learn-ai reveal" href="how-ai-works/">
+          <span class="learn-stat">12<small>chapters, 4 live demos</small></span>
+          <h3>How AI Works</h3>
+          <p>From a single neuron to large language models, RAG, agents and evaluation. Plain English, interactive demos and what each idea means for a product decision.</p>
+          <span class="learn-go">Start learning →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -553,6 +602,14 @@
             <div class="contact-card-value">linkedin.com/in/manish-kumar-chaurasia</div>
           </div>
         </a>
+        <a href="https://github.com/m2580bitai" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-card-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.300-3.100-.2-.4-.6-1.600.1-3.200 0 0 1-.3 3.300 1.200a11.500 11.500 0 0 1 6 0c2.300-1.500 3.300-1.200 3.300-1.200.7 1.600.3 2.800.1 3.200.8.8 1.300 1.900 1.300 3.200 0 4.600-2.800 5.600-5.500 5.900.4.4.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></div>
+          <div>
+            <div class="contact-card-label">GitHub</div>
+            <div class="contact-card-value">github.com/m2580bitai</div>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -567,6 +624,7 @@
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#learn">Learn</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>

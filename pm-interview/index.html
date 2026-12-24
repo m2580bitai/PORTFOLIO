@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PM Interview Academy — 500 questions with answer outlines</title>
+<meta name="description" content="Answer outlines for 500 product management interview questions: product design, metrics, problem solving, estimation and behavioural.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/learn.css">
+<style>
+.hero .row{margin-top:28px}
+.tabs{padding:28px 0 20px}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-bottom:28px}
+.guide h2{margin:0 0 8px;font-size:1.7rem}.guide h3{margin:0 0 8px;font-size:1.05rem}
+.guide ol{padding-left:22px;margin:16px 0 0}.guide li{margin-bottom:8px}
+.spoken{background:var(--soft);border-radius:12px;padding:22px}.spoken p{margin:0 0 12px;font-size:.95rem}.spoken p:last-child{margin:0}
+.bar{margin-bottom:12px}.bar input{flex:1 1 260px;min-height:44px;padding:8px 16px;border:1px solid #8f8ab8;border-radius:50px;background:#fff}
+.bar select{min-height:44px;padding:8px 14px;border:1px solid #8f8ab8;border-radius:50px;background:#fff}
+#count{color:var(--muted);margin:0 0 12px}
+details.q{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.q summary{cursor:pointer;padding:15px 18px;display:grid;grid-template-columns:2.4rem 1fr auto;gap:8px;font-weight:600;list-style:none}
+.q summary::-webkit-details-marker{display:none}.q summary .n{color:var(--accent);font-variant-numeric:tabular-nums}
+.st{font-size:.78rem;font-weight:700;color:var(--teal);white-space:nowrap}.st.revise{color:#a03a00}
+.ans{padding:0 18px 18px calc(18px + 2.4rem + 8px)}
+.ans dl{margin:0 0 16px}.ans dt{font-weight:700;font-size:.85rem;color:var(--accent)}.ans dd{margin:2px 0 14px;max-width:70ch}
+#practice{margin-top:28px}#practice[hidden]{display:none}#practice h2{font-size:1.6rem;margin:4px 0 16px}
+#clock{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.meta{color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.guide{grid-template-columns:1fr}.ans{padding-left:18px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="../index.html#learn">← Portfolio</a><a href="../how-ai-works/">How AI Works</a></div></div>
+<header class="hero"><div class="wrap"><h1>PM Interview Academy</h1><p>500 product management questions, each with its own answer outline. Learn the structure, then say the answer aloud before you open it.</p><div class="row"><button class="btn primary" id="start">Practise a random question</button></div></div></header>
+<main class="wrap">
+<section id="practice" class="panel" aria-labelledby="pq" hidden></section>
+<div class="row tabs" id="tabs" role="group" aria-label="Question category"></div>
+<section class="panel guide" id="guide"></section>
+<div class="row bar"><input id="search" type="search" aria-label="Search questions" placeholder="Search all 500 questions, e.g. Uber"><select id="filter" aria-label="Filter by progress"><option value="">All progress</option><option value="none">Not started</option><option value="revise">Revise</option><option value="ready">Ready</option></select></div>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+<noscript><p>This page needs JavaScript to show the questions.</p></noscript>
+</main>
+<footer><div class="wrap"><p>Outlines are starting points, not scripts. Replace assumptions with your own reasoning, and use only true stories in behavioural answers. Estimates come from stated assumptions; they are not reported company figures.</p></div></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
